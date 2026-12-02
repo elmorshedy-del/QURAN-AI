@@ -18,7 +18,8 @@ Full Quran — 114 surahs, 6,236 ayahs — for retrieval / Q&A. Not used by the 
   "List of chapters in the Quran" (cross-checked against Tanzil metadata, `raw/meta/quran-data.js`, CC BY 3.0).
 - Word-level morphology (roots, dictionary forms, grammar) comes from the Quranic Arabic Corpus (GPL); it is gitignored,
   `download_morphology.sh` fetches it.
-- `video2/`: «In the Order of Revelation», the narrated film of the strongest finding (English narration, Alafasy
-  recitation, every verse drawn as a point of light in revelation order). `video/` holds the earlier data-style cut.
+- `video2/`: «In the Order of Revelation», the narrated film of the first finding (English narration, Alafasy
+  recitation): every verse as a point of light in the remembered order of revelation, five measurements filling a table
+  stage by stage, and 2,000,000 random orders against the remembered one. `video/` holds the earlier data-style cut.
 
 Note: in the Uthmani text the first ayah of each surah (except 1 and 9) begins with the basmala, as that edition ships it.

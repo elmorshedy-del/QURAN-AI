@@ -233,6 +233,30 @@ for label, grp in (("Nöldeke", lambda s: CH[s]["noldeke_period"]), ("Egyptian",
               f"Allah {per_k('الله'):5.1f} | ends on divine attribute {sum(last_noun.get(k) in attrs for k in ks) / len(ks):4.0%} | "
               f"ends in ن {sum(last[k] == 'ن' for k in ks) / len(ks):4.0%} | oath opening {sum(map(oath_opening, ss))}/{len(ss)}")
 
+section("Random-order test: could a random order of the surahs move all five measurements step by step?")
+import numpy as np  # noqa: E402  (only this test needs it)
+def surah_row(s):
+    ks = [(s, a) for a in range(1, ayahs_s[s] + 1)]
+    return [words_s[s], ayahs_s[s], lemmas_n[s]["رب"], lemmas_n[s]["الله"], oath_opening(s), sum(last_noun.get(k) in attrs for k in ks)]
+MS = np.array([surah_row(s) for s in range(1, 115)], float)
+BOUNDS, SIZES = [0, 48, 69, 90, 114], np.array([48, 21, 21, 24])
+def stage_values(P):  # P: (n, 114) orders of the surahs as row indexes -> (n, 4) values per measurement
+    C = np.concatenate([np.zeros((len(P), 1, 6)), np.cumsum(MS[P], 1)], 1)
+    w, a, r, al, o, nm = (np.stack([C[:, BOUNDS[k + 1], j] - C[:, BOUNDS[k], j] for k in range(4)], 1) for j in range(6))
+    return {"words/ayah": w / a, "rabb/1k": r / w, "Allah/1k": al / w, "oath share": o / SIZES, "name endings": nm / a}
+UP = {"words/ayah": True, "rabb/1k": False, "Allah/1k": True, "oath share": False, "name endings": True}
+def stepwise(st):
+    return {k: (np.all(np.diff(v, axis=1) > 0, 1) if UP[k] else np.all(np.diff(v, axis=1) < 0, 1)) for k, v in st.items()}
+recorded = np.array([sorted(range(114), key=lambda i: CH[i + 1]["egyptian"])])
+print("recorded (Egyptian) order, all five step by step:", all(v[0] for v in stepwise(stage_values(recorded)).values()))
+rng, total, hits, single = np.random.default_rng(1), 2_000_000, 0, collections.Counter()
+for _ in range(total // 100_000):
+    ok = stepwise(stage_values(np.argsort(rng.random((100_000, 114)), 1)))
+    hits += int(np.logical_and.reduce(list(ok.values())).sum())
+    for k, v in ok.items(): single[k] += int(v.sum())
+print("random orders in which one measurement moves step by step:", {k: f"1 in {total / v:.0f}" for k, v in single.items()})
+print(f"random orders in which all five do: {hits} of {total:,} (about 1 in {total / hits:,.0f})")
+
 section("Rashad Khalifa's '19' claims")
 def lem_count(b, singular_only=False, drop=()):
     return sum(1 for k, g in W.items() if k[:2] not in drop for x in g

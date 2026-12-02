@@ -1,18 +1,26 @@
 # «In the Order of Revelation»: the narrated video
 
-A vertical film (1080×1920, 30 fps, about 2 min 39 s) on the strongest finding in `../PATTERNS.md`. Each of the
-6,236 verses is a point of light, laid out in the order of revelation, and the story plays out on that field:
-the verses sort themselves from Mushaf order into revelation order, «اقرأ» opens the first, verses with «رب»
-glow pale blue at the beginning and verses with «الله» glow gold toward the end, the oaths spark and then
-vanish, the verses swell as they lengthen, the Verse of Debt opens into a page, and a final sweep lights every sign at once: the text itself bears
-witness to the order of its revelation.
+A vertical film (1080×1920, 30 fps, about 3 min 9 s) on the first finding in `../PATTERNS.md`: the text itself bears
+witness to the order of its revelation. It makes one point, plainly:
 
-- English narration: ElevenLabs (voice "George"), three takes joined in the pauses: `audio/hook.mp3` (opening),
-  `audio/narration.mp3` (middle), `audio/closing.mp3` (closing). Their phrases and cues are in `build_timeline.py`.
+1. The Quran came down over 23 years. The Mushaf runs roughly from the longest surah to the shortest, but the order of
+   revelation was kept separately, in reports from the Companions and their students: history, not word study.
+2. Every verse is a point of light, laid out in that remembered order and split into four stages (the first 48 surahs,
+   the next 21, the next 21, the last 24). Five measurements fill a table beside it, stage by stage: words per verse,
+   «رب» and «الله» per 1,000 words, surahs that open with an oath, verses that end on a name of God.
+3. All five move in one direction at every step. Change alone would not be surprising; the surprise is that it follows
+   the remembered order. The surahs are then shuffled on screen: in 2,000,000 random orders, only 39 moved step by step
+   on all five. The remembered order does.
+4. Two witnesses that never met, the memory of the early Muslims and the words of the text, tell the same story. It is
+   a sign, not a proof (the honest limits are said aloud), and the film closes on 17:106.
+
+- English narration: one ElevenLabs take (voice "George"), `audio/point.mp3`, with its character timestamps in
+  `audio/point_timestamps.json`. Captions and visual cues are found by their words in that text (`build_timeline.py`).
 - Recitation: Mishary Alafasy, with word timings from quran.com, so each recited word lights up as it is heard.
   `fetch_audio.sh` re-downloads the clips (they are not committed).
-- `build_verses.py` writes `verses.js` (per-verse flags: contains «رب», contains «الله», oath opening,
-  divine-name ending). `build_timeline.py` cuts and joins the voice track (`audio/voice.wav`) and writes `timeline.js`.
+- `build_verses.py` writes `verses.js`: per-verse flags, the five measurements per stage, the random-order test
+  (seeded, the same draw as `../patterns.py`) and the few random orders shown on screen.
+- `build_timeline.py` cuts the take at its pauses, inserts the recitations, writes `audio/voice.wav` and `timeline.js`.
 - `story.html` draws every frame from time alone. `render.js` captures the frames through ffmpeg.
 
 Rebuild:
