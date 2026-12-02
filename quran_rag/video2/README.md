@@ -7,7 +7,8 @@ glow pale blue at the beginning and verses with «الله» glow gold toward th
 vanish, the verses swell as they lengthen, the Verse of Debt opens into a page, and a final sweep lights every sign at once: the text itself bears
 witness to the order of its revelation.
 
-- English narration: ElevenLabs (voice "George"), `audio/narration.mp3`. Its phrases and cues are in `build_timeline.py`.
+- English narration: ElevenLabs (voice "George"), three takes joined in the pauses: `audio/hook.mp3` (opening),
+  `audio/narration.mp3` (middle), `audio/closing.mp3` (closing). Their phrases and cues are in `build_timeline.py`.
 - Recitation: Mishary Alafasy, with word timings from quran.com, so each recited word lights up as it is heard.
   `fetch_audio.sh` re-downloads the clips (they are not committed).
 - `build_verses.py` writes `verses.js` (per-verse flags: contains «رب», contains «الله», oath opening,
