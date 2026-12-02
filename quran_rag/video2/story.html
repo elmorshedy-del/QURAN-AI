@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A Clock of Its Own</title>
+<style>
+@font-face { font-family: 'AmiriQuran'; src: url('fonts/AmiriQuran-Regular.ttf'); }
+@font-face { font-family: 'Amiri'; src: url('fonts/Amiri-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Amiri'; src: url('fonts/Amiri-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Cormorant'; src: url('fonts/CormorantGaramond-VF.ttf'); font-weight: 300 700; font-style: normal; }
+@font-face { font-family: 'Cormorant'; src: url('fonts/CormorantGaramond-Italic-VF.ttf'); font-weight: 300 700; font-style: italic; }
+:root { --ivory: #F4ECDC; --muted: #98A2B6; --gold: #E8C77D; --blue: #B4CCEA; --amber: #F0BE78; }
+html, body { margin: 0; background: #03050a; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: var(--ivory);
+  background: radial-gradient(ellipse 1000px 1300px at 50% 45%, #13203a 0%, #0a1222 52%, #03050a 100%); }
+canvas { position: absolute; left: 0; top: 0; }
+.el { position: absolute; opacity: 0; visibility: hidden; }
+.center { left: 90px; width: 900px; text-align: center; }
+.ayah { font-family: 'AmiriQuran'; direction: rtl; line-height: 1.9; }
+.cite { font-family: 'Cormorant'; font-weight: 600; font-size: 28px; letter-spacing: 5px; text-transform: uppercase; color: var(--muted); }
+.label { font-family: 'Cormorant'; font-weight: 600; font-size: 30px; letter-spacing: 6px; text-transform: uppercase; color: var(--gold); }
+.caption { font-family: 'Cormorant'; font-weight: 600; font-size: 56px; line-height: 1.27; }
+.trans { font-family: 'Cormorant'; font-style: italic; font-weight: 500; font-size: 48px; line-height: 1.3; }
+.ar { font-family: 'Amiri'; direction: rtl; }
+.num { font-family: 'Cormorant'; font-weight: 600; font-size: 170px; line-height: 1; }
+#vignette { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 780px 1180px at 50% 46%, rgba(0,0,0,0) 56%, rgba(0,0,0,.62) 100%); }
+#black { position: absolute; inset: 0; background: #000; opacity: 1; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="field" width="1080" height="1920"></canvas>
+
+  <div class="el center label" id="lblCount" style="top:352px;color:var(--ivory)">6,236 verses · each a point of light</div>
+  <div class="el center label" id="lblMushaf" style="top:352px">in the order of the Mushaf</div>
+  <div class="el center label" id="lblRevel" style="top:352px">in the order of revelation</div>
+  <div class="el label" id="lblFirst" style="left:620px;width:340px;text-align:right;top:395px;font-size:22px;letter-spacing:4px;color:var(--muted)">first revealed</div>
+  <div class="el label" id="lblLast" style="left:120px;width:340px;top:1412px;font-size:22px;letter-spacing:4px;color:var(--muted)">last revealed</div>
+
+  <div class="el center ayah" id="iqra" style="top:620px;font-size:240px;color:var(--gold);text-shadow:0 0 50px rgba(232,199,125,.6)"></div>
+  <div class="el center" id="ayahR1" style="top:700px"><div class="ayah" id="r1" style="font-size:80px;white-space:nowrap"></div><div class="cite" id="r1c" style="margin-top:18px"></div></div>
+
+  <div class="el center" id="oath0" style="top:560px"></div>
+  <div class="el center" id="oath1" style="top:800px"></div>
+  <div class="el center" id="oath2" style="top:1040px"></div>
+  <div class="el center" id="ayahR2" style="top:700px"><div class="ayah" id="r2" style="font-size:94px"></div><div class="cite" id="r2c" style="margin-top:18px"></div></div>
+
+  <div class="el center label" id="qalamLbl" style="top:500px;color:var(--ivory)">Surat al-Qalam · the second revealed</div>
+  <div class="el" id="qalamPanel" style="left:90px;width:900px;top:610px">
+    <div style="position:absolute;left:0;width:450px;text-align:center">
+      <div class="ar" style="font-size:110px;font-weight:700;color:var(--blue);line-height:1.4">رَبّ</div>
+      <div class="cite" style="color:var(--blue)">Rabb · “Lord”</div>
+      <div class="num" id="nRabb" style="color:var(--blue);margin-top:30px">0</div>
+    </div>
+    <div style="position:absolute;left:450px;width:450px;text-align:center">
+      <div class="ar" style="font-size:110px;font-weight:700;color:var(--gold);line-height:1.4">الله</div>
+      <div class="cite" style="color:var(--gold)">Allah · the name</div>
+      <div class="num" id="nAllah" style="color:var(--gold);margin-top:30px">0</div>
+    </div>
+  </div>
+
+  <div class="el center label" id="mk" style="top:770px">Makkah · 13 years</div>
+  <div class="el center label" id="md" style="top:1262px;color:var(--blue)">Madinah · 10 years</div>
+
+  <div class="el" id="page" style="left:0;top:0;width:1080px;height:1920px">
+    <div class="center label" id="pageLbl" style="position:absolute;top:330px">Al-Baqarah 2:282 · 128 words</div>
+    <div class="center ayah" id="pageText" style="position:absolute;top:410px;font-size:37px;line-height:2.02;text-align:justify;text-align-last:center"></div>
+  </div>
+  <div class="el center" id="ayahR4" style="top:720px"><div class="ayah" id="r4" style="font-size:96px"></div><div class="cite" id="r4c" style="margin-top:18px"></div></div>
+
+  <div class="el center label" id="last24" style="top:1210px">The last 24 surahs</div>
+
+  <div class="el center" id="ayahR5" style="top:905px"><div class="ayah" id="r5" style="font-size:68px"></div><div class="cite" id="r5c" style="margin-top:18px"></div></div>
+
+  <div class="el" id="end" style="left:0;top:0;width:1080px;height:1920px">
+    <svg width="1080" height="1920" style="position:absolute;left:0;top:0">
+      <g transform="translate(540 1040)" fill="none" stroke="#E8C77D" stroke-width="2.2" opacity=".9">
+        <rect x="-46" y="-46" width="92" height="92"/><rect x="-46" y="-46" width="92" height="92" transform="rotate(45)"/>
+        <circle r="24"/>
+      </g>
+    </svg>
+    <div class="center" style="position:absolute;top:1150px;font-family:Cormorant;font-weight:600;font-size:86px;line-height:1.1">A Clock of Its Own</div>
+    <div class="center ar" style="position:absolute;top:1262px;font-size:52px;color:var(--gold)">كأنّ القرآنَ يحمل ساعتَه في داخله</div>
+    <div class="center" style="position:absolute;top:1395px;font-family:Cormorant;font-style:italic;font-size:31px;color:var(--muted);line-height:1.35">The order of revelation is a scholarly reconstruction:<br>a striking sign, not a proof.</div>
+    <div class="center cite" style="position:absolute;top:1520px;font-size:21px;letter-spacing:2px">Recitation · Mishary Alafasy &nbsp;·&nbsp; Data · Quranic Arabic Corpus</div>
+  </div>
+
+  <div id="captions"></div>
+  <div id="translations"></div>
+  <div id="vignette"></div>
+  <div id="black"></div>
+</div>
+<script src="timeline.js"></script>
+<script src="verses.js"></script>
+<script>
+(function () {
+  const C = TL.cues, R = TL.rec, $ = id => document.getElementById(id);
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), prog = (t, a, b) => clamp((t - a) / (b - a)), lerp = (a, b, p) => a + (b - a) * p;
+  const E = { inOut: p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2, out: p => 1 - Math.pow(1 - p, 3), sine: p => .5 - .5 * Math.cos(Math.PI * p) };
+  const env = (t, a, b, c, d) => (t <= a || t >= d) ? 0 : t < b ? E.sine(prog(t, a, b)) : t > c ? 1 - E.sine(prog(t, c, d)) : 1;
+  const show = (el, o, transform) => { el.style.opacity = o.toFixed(3); el.style.visibility = o > .002 ? 'visible' : 'hidden'; if (transform != null) el.style.transform = transform; };
+  const div = (cls, style, html, parent) => { const e = document.createElement('div'); if (cls) e.className = cls; if (style) e.style.cssText = style; if (html != null) e.innerHTML = html; parent && parent.appendChild(e); return e; };
+  const AR = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]), mark = n => '۝' + AR(n);
+  const IVORY = [244, 236, 220], GOLD = [232, 199, 125], BLUE = [180, 204, 234], AMBER = [240, 190, 120];
+  const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${clamp(a).toFixed(3)})`;
+
+  // ---------- recited ayahs: every word lights up as Alafasy recites it ----------
+  function buildAyah(el, refs, sliceFrom = 0, lineBreaks = false) {
+    const spans = []; el.appendChild(document.createTextNode('﴿'));
+    refs.forEach(([ref, n], k) => { TL.ayahs[ref].words.forEach((w, i) => { if (i < sliceFrom) return;
+        const s = document.createElement('span'); s.textContent = w; el.appendChild(s); el.appendChild(document.createTextNode(' ')); spans.push({ el: s, ref, i }); });
+      el.appendChild(document.createTextNode(mark(n) + (k < refs.length - 1 ? ' ' : ''))); if (lineBreaks && k < refs.length - 1) el.appendChild(document.createElement('br')); });
+    el.appendChild(document.createTextNode('﴾')); return spans;
+  }
+  function paint(spans, words, t) {
+    spans.forEach(sp => { const w = words.find(x => x.ref === sp.ref && x.i === sp.i); if (!w) return;
+      const on = env(t, w.t0 - .08, w.t0 + .06, w.t1 - .05, w.t1 + .25), done = t > w.t1;
+      sp.el.style.color = on > 0 ? rgba(GOLD.map((v, j) => lerp(IVORY[j], v, on)), 1) : rgba(IVORY, done ? 1 : .42);
+      sp.el.style.textShadow = on > .01 ? `0 0 ${(26 * on).toFixed(1)}px rgba(232,199,125,${(.75 * on).toFixed(2)})` : 'none'; });
+  }
+  const r1 = buildAyah($('r1'), [['96:1', 1]]); $('r1c').textContent = 'Al-ʿAlaq · 96:1';
+  const r2 = buildAyah($('r2'), [['93:1', 1], ['93:2', 2]], 0, true); $('r2c').textContent = 'Ad-Ḍuḥā · 93:1–2';
+  const r4 = buildAyah($('r4'), [['2:282', 282]], 124); $('r4c').textContent = 'Al-Baqarah · 2:282';
+  const r5 = buildAyah($('r5'), [['17:106', 106]]); $('r5c').textContent = 'Al-Isrāʾ · 17:106';
+  $('iqra').textContent = TL.ayahs['96:1'].words[0];
+  const pageEl = $('pageText'), pageSpans = TL.ayahs['2:282'].words.map(w => { const s = document.createElement('span'); s.textContent = w; pageEl.appendChild(s); pageEl.appendChild(document.createTextNode(' ')); return s; });
+  pageEl.appendChild(document.createTextNode(mark(282)));
+  TL.oaths.forEach((o, k) => { $('oath' + k).innerHTML = `<div class="ayah" style="font-size:96px;color:var(--amber);text-shadow:0 0 34px rgba(240,190,120,.5)">﴿${TL.oathText[o.ref].join(' ')}${mark(1)}﴾</div><div class="cite" style="margin-top:4px">${o.name} · ${o.ref}</div>`; });
+
+  // ---------- captions and translations ----------
+  const caps = TL.captions.map((c, k, all) => { const el = div('el center caption', 'top:1560px', null, $('captions')); let acc = 0; const total = c.text.length;
+    const end = Math.min(c.t1 + .5, k + 1 < all.length ? all[k + 1].t0 - .12 : 1e9);
+    const spans = c.text.split(' ').map(w => { const s = document.createElement('span'); s.textContent = w; el.appendChild(s); el.appendChild(document.createTextNode(' '));
+      const a = acc / total; acc += w.length + 1; return { el: s, a, b: acc / total }; }); return { ...c, el, spans, end }; });
+  const trans = Object.entries(TL.translations).map(([k, text]) => ({ k, el: div('el center trans', k === 'R5' ? 'top:1330px' : 'top:1565px', text, $('translations')) }));
+
+  // ---------- the field: 6,236 verses, each a point of light ----------
+  const V = VERSES.verses, N = V.length, COLS = 76, X0 = 960, Y0 = 430, DX = 11.2, DY = 11.83, CX = 540, CY = 860;
+  const hash = i => { let x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
+  const gx = i => X0 - (i % COLS) * DX, gy = i => Y0 + Math.floor(i / COLS) * DY;
+  const dots = V.map((v, i) => { const h = hash(i), h2 = hash(i + 7777), a = (-90 + i / N * 360) * Math.PI / 180, rr = 258 + 74 * h2;
+    return { rx: gx(i), ry: gy(i), mx: gx(v[4]), my: gy(v[4]), qx: CX + Math.cos(a) * rr, qy: CY + Math.sin(a) * rr, w: v[2], f: v[3], h, i, ang: i / N * 360 }; });
+  const idxOf = (s, a) => V.findIndex(v => v[0] === s && v[1] === a);
+  const oathDots = TL.oaths.map(o => idxOf(...o.ref.split(':').map(Number)));
+  const [Q0, Q1] = VERSES.qalam, DEBT = VERSES.debt, MEND = VERSES.meccanEnd, L24 = VERSES.last24Start;
+  const yRow = i => Y0 + Math.floor(i / COLS) * DY, yBottom = yRow(N - 1), yBoundary = yRow(MEND) - DY / 2;
+  const cv = $('field'), g = cv.getContext('2d');
+
+  function drawField(t) {
+    g.clearRect(0, 0, 1080, 1920);
+    // global visibility of the field (it steps back behind each recitation and panel)
+    let fa = prog(t, 4.2, 4.6);
+    fa *= 1 - .82 * env(t, C.command - .2, C.command + .6, R.R1.t1 + .3, R.R1.t1 + 1.2);
+    fa *= 1 - .55 * env(t, C.dawn - .4, C.dawn + .2, R.R2.t0 - .8, R.R2.t0 - .3);
+    fa *= 1 - .82 * env(t, R.R2.t0 - .8, R.R2.t0 - .2, R.R2.t1 + .3, R.R2.t1 + 1.0);
+    fa *= 1 - .66 * env(t, C.pen - .2, C.pen + .6, C.years - .6, C.years - .1);
+    fa *= 1 - env(t, C.page + 1.2, C.page + 1.9, C.allahFills - .6, C.allahFills + .2);
+    fa *= 1 - .8 * env(t, R.R4.t0 - .7, R.R4.t0 - .1, R.R4.t1 + .3, R.R4.t1 + 1.0);
+    fa *= 1 - .45 * env(t, C.describes - .2, C.describes + 1.0, 999, 1000);
+
+    // the opening: one point of light that beats like a heart, then bursts into the field
+    if (t < 4.8) {
+      const ph = ((t - .3) % 1.05 + 1.05) % 1.05, beat = Math.exp(-Math.pow((ph - .05) / .05, 2)) + .7 * Math.exp(-Math.pow((ph - .24) / .05, 2));
+      const o = env(t, .2, .8, 4.2, 4.6), r = 5 + 9 * beat;
+      const gr = g.createRadialGradient(CX, CY, 0, CX, CY, r * 5); gr.addColorStop(0, rgba([255, 240, 205], o)); gr.addColorStop(.25, rgba(GOLD, .5 * o)); gr.addColorStop(1, rgba(GOLD, 0));
+      g.fillStyle = gr; g.beginPath(); g.arc(CX, CY, r * 5, 0, 6.2832); g.fill();
+      for (let b = 0; b < 4; b++) { const tb = .3 + b * 1.05, q = prog(t, tb + .05, tb + 1.6); if (q <= 0 || q >= 1) continue;
+        g.strokeStyle = rgba(GOLD, .45 * (1 - q) * o); g.lineWidth = 1.5; g.beginPath(); g.arc(CX, CY, 14 + 230 * E.out(q), 0, 6.2832); g.stroke(); }
+    }
+    if (fa <= .002) return;
+
+    const sparkE = env(t, C.sparks - .2, C.sparks + .5, C.oathsIntro + .3, C.oathsIntro + 1.2);
+    const oathE = Math.max(env(t, C.oathsIntro - .1, C.oathsIntro + .8, R.R2.t0 - .8, R.R2.t0), env(t, C.oathsGone, C.oathsGone + 1.0, C.harmony - .4, C.harmony));
+    const lordE = env(t, C.lord - 3.5, C.lord - 2.4, C.years - .6, C.years);
+    const qalamE = env(t, C.pen - .2, C.pen + .6, C.years - .6, C.years - .1);
+    const allahE = env(t, C.allahFills + .1, C.allahFills + 1.8, R.R4.t0 - .6, R.R4.t0);
+    const namesE = env(t, C.names, C.names + 1.2, R.R4.t0 - .6, R.R4.t0);
+    const lenE = env(t, C.lengthen + .1, C.lengthen + 2.6, C.page + 1.2, C.page + 1.9);
+    const scanYears = t > C.years && t < C.lengthen ? (t < C.madinah ? lerp(Y0 - 10, yBoundary, E.inOut(prog(t, C.years + .2, C.madinah))) : lerp(yBoundary, yBottom + 14, E.inOut(prog(t, C.madinah, C.lengthen - .3)))) : -1e4;
+    const scanHarm = lerp(Y0 - 10, yBottom + 14, E.inOut(prog(t, C.harmony + .1, C.clock - .5)));
+    const harmE = t > C.harmony ? 1 : 0;
+    const rise = E.inOut(prog(t, C.describes - .3, C.describes + 1.3)), ringCX = CX, ringCY = lerp(CY, 590, rise), ringS = lerp(1, .6, rise);
+    const ringP = t > C.clock ? 1 : 0, handA = t > C.clock + 2.6 ? E.inOut(prog(t, C.clock + 2.6, C.describes + .4)) * 360 : -999;
+    const twinkle = (d, sp) => Math.pow(Math.max(0, Math.sin(t * sp + d.h * 61)), 14);
+    const glows = [];
+
+    for (const d of dots) {
+      // position: burst from the heart, mushaf order -> revelation order, finally the ring
+      const app = E.out(prog(t, 4.2 + d.h * 1.4, 5.5 + d.h * 1.4));
+      let x = lerp(CX, d.mx, app), y = lerp(CY, d.my, app);
+      const ro = E.inOut(prog(t, C.reorder + .2 + d.i / N * .9 + d.h * .35, C.reorder + 2.1 + d.i / N * .9 + d.h * .35));
+      if (ro > 0) { const s = Math.sin(Math.PI * ro); x = lerp(d.mx, d.rx, ro) + s * 120 * (d.h - .5); y = lerp(d.my, d.ry, ro) - s * 40; }
+      if (ringP) { const k = E.inOut(prog(t, C.clock + .2 + d.i / N * 1.0 + d.h * .3, C.clock + 2.2 + d.i / N * 1.0 + d.h * .3));
+        x = lerp(d.rx, ringCX + (d.qx - CX) * ringS, k); y = lerp(d.ry, ringCY + (d.qy - CY) * ringS, k); }
+
+      let r = 1.9 * lerp(.4, 1, app), a = .34 * app, col = IVORY, glow = 0, gcol = GOLD;
+      if (lenE > 0) r = lerp(r, 1.15 + 3.9 * Math.sqrt(d.w / 128), lenE);
+      if (sparkE > 0 && d.i < 2200) { const tw = twinkle(d, 3.1) * sparkE; if (tw > .02) { glow = Math.max(glow, tw); gcol = [255, 238, 200]; } }
+      if (oathE > 0 && d.f & 4) { glow = Math.max(glow, oathE); gcol = AMBER; }
+      if (lordE > 0 && d.f & 1) { col = BLUE; a = lerp(a, .95, lordE); glow = Math.max(glow, .55 * lordE); gcol = BLUE; }
+      if (qalamE > 0) { if (d.i >= Q0 && d.i < Q1) { a = Math.max(a, .9 * qalamE); r += 1.2 * qalamE; } }
+      if (allahE > 0 && d.f & 2) { col = GOLD; a = lerp(a, .95, allahE); glow = Math.max(glow, .5 * allahE); gcol = GOLD; }
+      if (namesE > 0 && d.f & 8) { const tw = .35 + .65 * twinkle(d, 2.2); glow = Math.max(glow, tw * namesE); gcol = [255, 240, 205]; }
+      if (scanYears > -1e3) { const dd = Math.abs(y - scanYears); if (dd < 40) { const k = 1 - dd / 40; a = Math.max(a, .34 + .6 * k); glow = Math.max(glow, .6 * k); gcol = [255, 240, 205]; } }
+      if (harmE && y < scanHarm) {   // behind the second sweep, every sign at once
+        if (d.f & 1) { col = BLUE; a = .9; glow = Math.max(glow, .35); gcol = BLUE; }
+        if (d.f & 2) { col = GOLD; a = .95; glow = Math.max(glow, .4); gcol = GOLD; }
+        if (!ringP) r = 1.15 + 3.6 * Math.sqrt(d.w / 128);
+        else r = lerp(1.15 + 3.6 * Math.sqrt(d.w / 128), 1.8, E.inOut(prog(t, C.clock + .2, C.clock + 2.4)));
+      }
+      if (handA > -900) { let da = ((handA - d.ang) % 360 + 360) % 360; if (da < 22) { const k = 1 - da / 22; glow = Math.max(glow, .8 * k); gcol = [255, 240, 205]; } }
+      if (d.i === 0 && t > C.command - 1.4 && t < R.R1.t0) { glow = Math.max(glow, env(t, C.command - 1.4, C.command - .5, R.R1.t0 - 1, R.R1.t0)); gcol = [255, 240, 205]; r += 3; }
+      if (d.i === DEBT && t > C.page - .3 && t < C.page + 2.2) { glow = Math.max(glow, env(t, C.page - .3, C.page + .4, C.page + 1.6, C.page + 2.2)); r += 4 * E.out(prog(t, C.page - .3, C.page + .8)); }
+
+      g.fillStyle = rgba(col, a * fa); g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill();
+      if (glow > .02) glows.push(x, y, r, glow, gcol);
+    }
+    g.globalCompositeOperation = 'lighter';
+    for (let k = 0; k < glows.length; k += 5) { const [x, y, r, gl, c] = glows.slice(k, k + 5);
+      g.fillStyle = rgba(c, .16 * gl * fa); g.beginPath(); g.arc(x, y, r * 3.6, 0, 6.2832); g.fill();
+      g.fillStyle = rgba(c, .85 * gl * fa); g.beginPath(); g.arc(x, y, r * 1.1, 0, 6.2832); g.fill(); }
+    g.globalCompositeOperation = 'source-over';
+
+    // scan line for the years, and the line between Makkah and Madinah
+    const drawLine = (y, o, c) => { const lg = g.createLinearGradient(110, 0, 970, 0); lg.addColorStop(0, rgba(c, 0)); lg.addColorStop(.5, rgba(c, o)); lg.addColorStop(1, rgba(c, 0));
+      g.fillStyle = lg; g.fillRect(110, y - 1.5, 860, 3); };
+    if (scanYears > -1e3) drawLine(scanYears, .9 * fa, [255, 236, 190]);
+    const divO = env(t, C.madinah - .1, C.madinah + .5, C.lengthen - .6, C.lengthen - .1);
+    if (divO > 0) drawLine(yBoundary, .7 * divO * fa, GOLD);
+    if (t > C.harmony && t < C.clock) drawLine(scanHarm, .9 * fa * env(t, C.harmony, C.harmony + .4, C.clock - .8, C.clock - .3), [255, 236, 190]);
+    // the last 24 surahs, outlined: not one opens with an oath
+    const l24 = env(t, C.notOne - .4, C.notOne + .4, C.harmony - .5, C.harmony);
+    if (l24 > 0) { g.strokeStyle = rgba(GOLD, .6 * l24); g.lineWidth = 1.6; g.strokeRect(108, yRow(L24) - 9, 864, yBottom - yRow(L24) + 18); }
+    // Al-Qalam outlined in the first row
+    if (qalamE > 0) { g.strokeStyle = rgba(BLUE, .75 * qalamE); g.lineWidth = 1.6; g.strokeRect(gx(Q1 - 1) - 8, Y0 - 9, gx(Q0) - gx(Q1 - 1) + 16, 18); }
+
+    // sparks: each named oath flies from its verse to its words
+    TL.oaths.forEach((o, k) => { const d = dots[oathDots[k]], cue = C[o.cue], p = prog(t, cue - .25, cue + .55); if (p <= 0 || p >= 1) return;
+      const tx = CX, ty = [560, 800, 1040][k] - 10, cx1 = d.rx, cy1 = ty;
+      for (let s = 0; s < 18; s++) { const q = p - s * .022; if (q < 0) break;
+        const u = E.out(q), bx = (1 - u) * (1 - u) * d.rx + 2 * (1 - u) * u * cx1 + u * u * tx, by = (1 - u) * (1 - u) * d.ry + 2 * (1 - u) * u * cy1 + u * u * ty;
+        g.fillStyle = rgba(s ? AMBER : [255, 244, 215], (1 - s / 18) * (1 - p * .3)); g.beginPath(); g.arc(bx, by, s ? 3.4 - s * .15 : 6, 0, 6.2832); g.fill(); } });
+    // the first command: a beam from the first verse to the centre
+    const bp = prog(t, C.command - .45, C.command + .25);
+    if (bp > 0 && bp < 1) { const d = dots[0], u = E.out(bp); for (let s = 0; s < 16; s++) { const q = clamp(u - s * .03);
+        g.fillStyle = rgba([255, 244, 215], 1 - s / 16); g.beginPath(); g.arc(lerp(d.rx, CX, q), lerp(d.ry, CY - 60, q), 6 - s * .3, 0, 6.2832); g.fill(); } }
+    // the clock hand
+    if (handA > -900) { const a = (handA - 90) * Math.PI / 180, ho = env(t, C.clock + 2.6, C.clock + 3.0, C.describes, C.describes + .6);
+      g.strokeStyle = rgba([255, 240, 205], .55 * ho); g.lineWidth = 2; g.beginPath(); g.moveTo(ringCX + Math.cos(a) * 60 * ringS, ringCY + Math.sin(a) * 60 * ringS); g.lineTo(ringCX + Math.cos(a) * 352 * ringS, ringCY + Math.sin(a) * 352 * ringS); g.stroke(); }
+    // the Verse of Debt opening into a page: a soft flash from its point
+    const fl = env(t, C.page + .9, C.page + 1.6, C.page + 1.7, C.page + 2.6) + env(t, C.allahFills - .9, C.allahFills - .5, C.allahFills - .4, C.allahFills + .2);
+    if (fl > 0) { const d = dots[DEBT], gr = g.createRadialGradient(d.rx, d.ry, 0, d.rx, d.ry, 950 * fl + 10); gr.addColorStop(0, rgba([255, 236, 190], .24 * fl)); gr.addColorStop(.5, rgba(GOLD, .07 * fl)); gr.addColorStop(1, rgba(GOLD, 0));
+      g.globalCompositeOperation = 'lighter'; g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920); g.globalCompositeOperation = 'source-over'; }
+  }
+
+  // ---------- one frame ----------
+  window.render = function (t) {
+    drawField(t);
+    show($('lblCount'), env(t, 6.2, 7.2, 9.3, 9.9)); show($('lblMushaf'), env(t, 9.9, 10.6, C.reorder + .4, C.reorder + 1.0));
+    show($('lblRevel'), env(t, C.reorder + 1.8, C.reorder + 2.6, C.command - .8, C.command - .3) + env(t, C.years - .6, C.years, C.lengthen - .6, C.lengthen - .2) * 0);
+    const corners = env(t, C.reorder + 2.4, C.reorder + 3.2, C.command - .8, C.command - .3) + env(t, C.harmony - .3, C.harmony + .5, C.clock - .3, C.clock + .3);
+    show($('lblFirst'), corners); show($('lblLast'), corners);
+
+    show($('iqra'), env(t, C.command + .05, C.command + 1.1, R.R1.t0 - .55, R.R1.t0 - .1), `scale(${lerp(.92, 1.03, prog(t, C.command, R.R1.t0)).toFixed(4)})`);
+    show($('ayahR1'), env(t, R.R1.t0 - .5, R.R1.t0, R.R1.t1 + .4, R.R1.t1 + 1.0)); paint(r1, R.R1.words, t);
+    TL.oaths.forEach((o, k) => { const cue = C[o.cue], p = env(t, cue + .2, cue + .8, R.R2.t0 - .9, R.R2.t0 - .3); show($('oath' + k), p, `scale(${lerp(.9, 1, E.out(prog(t, cue + .2, cue + .9))).toFixed(3)})`); });
+    show($('ayahR2'), env(t, R.R2.t0 - .5, R.R2.t0, R.R2.t1 + .4, R.R2.t1 + 1.0)); paint(r2, R.R2.words, t);
+
+    const panel = env(t, C.pen + .2, C.pen + 1.0, C.years - .6, C.years - .1);
+    show($('qalamLbl'), panel); show($('qalamPanel'), panel);
+    $('nRabb').textContent = String(Math.round(10 * E.out(prog(t, C.ten, C.ten + 1.8))));
+    $('nAllah').style.textShadow = env(t, C.allahNot + .3, C.allahNot + 1.0, 999, 1000) > 0 ? `0 0 ${(30 * env(t, C.allahNot + .3, C.allahNot + 1.0, C.allahNot + 1.8, C.allahNot + 3.0)).toFixed(1)}px rgba(232,199,125,.8)` : 'none';
+    show($('mk'), env(t, C.makkah, C.makkah + .6, C.lengthen - .6, C.lengthen - .2)); show($('md'), env(t, C.madinah, C.madinah + .6, C.lengthen - .6, C.lengthen - .2));
+
+    const pageO = env(t, C.page + 1.5, C.page + 2.3, C.allahFills - 1.0, C.allahFills - .4);
+    show($('page'), pageO); $('pageLbl').style.opacity = env(t, C.debt - .1, C.debt + .7, 999, 1000).toFixed(3);
+    pageSpans.forEach((s, i) => { const shown = E.out(prog(t, C.page + 1.6 + i * .012, C.page + 2.0 + i * .012));
+      const w = R.R3.words.find(x => x.i === i), on = w ? env(t, w.t0 - .08, w.t0 + .06, w.t1 - .05, w.t1 + .3) : 0;
+      s.style.color = on > 0 ? rgba(GOLD, 1) : rgba(IVORY, shown * (w && t > w.t1 ? 1 : .82));
+      s.style.textShadow = on > .01 ? `0 0 ${(18 * on).toFixed(1)}px rgba(232,199,125,.8)` : 'none'; });
+    show($('ayahR4'), env(t, R.R4.t0 - .5, R.R4.t0, R.R4.t1 + .4, R.R4.t1 + 1.0)); paint(r4, R.R4.words, t);
+    show($('last24'), env(t, C.notOne - .2, C.notOne + .6, C.harmony - .5, C.harmony));
+    show($('ayahR5'), env(t, R.R5.t0 - .7, R.R5.t0 - .1, R.R5.t1 + .3, R.R5.t1 + 1.1)); paint(r5, R.R5.words, t);
+    show($('end'), env(t, R.R5.t1 + .9, R.R5.t1 + 2.2, 999, 1000));
+
+    caps.forEach(c => { const o = env(t, c.t0 - .2, c.t0 + .05, c.end - .22, c.end); show(c.el, o, `translateY(${((1 - o) * 10).toFixed(1)}px)`); if (o <= .002) return;
+      const f = prog(t, c.t0, c.t1); c.spans.forEach(s => { s.el.style.color = f >= s.b ? 'var(--ivory)' : f > s.a ? 'var(--gold)' : 'rgba(244,236,220,.5)'; }); });
+    trans.forEach(tr => { const r = R[tr.k]; show(tr.el, env(t, r.t0 - .2, r.t0 + .5, r.t1 + .4, r.t1 + 1.0)); });
+    $('black').style.opacity = Math.max(1 - E.sine(prog(t, 0, .6)), E.sine(prog(t, TL.duration - 1.0, TL.duration))).toFixed(3);
+  };
+
+  window.READY = Promise.all(['70px AmiriQuran', '700 60px Amiri', '400 40px Amiri', '600 50px Cormorant', 'italic 500 50px Cormorant'].map(f => document.fonts.load(f)))
+    .then(() => document.fonts.ready).then(() => { window.render(0); return true; });
+})();
+</script>
+</body>
+</html>
