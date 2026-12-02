@@ -1,7 +1,7 @@
 """Assembles the voice track (English narration + Quran recitation) and the shared timeline for story.html.
 
-Narration: ElevenLabs (voice "George"), one take; times below are seconds in audio/narration.mp3, read from its
-character timestamps. Recitation: Mishary Alafasy per-ayah files with word segments from api.quran.com.
+Narration: ElevenLabs (voice "George"): a new opening and closing joined around the middle of the first take;
+times are read from the character timestamps. Recitation: Mishary Alafasy per-ayah files with word segments from api.quran.com.
 Writes audio/voice.wav and timeline.js.  Usage: python3 build_timeline.py
 """
 import json, pathlib, re, subprocess
@@ -45,10 +45,17 @@ def segs(ref):
     return json.load(open(f))["audio_files"][0]["segments"]
 
 
-# ---- narration: phrases (caption units) and cue words, in narration.mp3 seconds
-PHRASES = [
-    (0.00, 0.92, "Within the Quran,"), (1.36, 3.04, "there beats a hidden clock."),
-    (3.68, 5.04, "But you will only hear it…"), (5.52, 8.16, "when the verses are read in the order they descended."),
+# ---- narration: three takes joined in the pauses (a new opening, the unchanged middle, a new closing).
+# Times are seconds within each take, read from ElevenLabs character timestamps.
+HOOK, MIDDLE, CLOSING = AUD / "hook.mp3", AUD / "narration.mp3", AUD / "closing.mp3"
+MID0, MID1, GAP_A, GAP_B = 9.00, 95.30, 0.6, 0.5
+H = len(load(HOOK)) / SR
+mid = lambda t: round(t - MID0 + H + GAP_A, 3)                    # middle take  -> joined narration time
+clo = lambda t: round(t + H + GAP_A + (MID1 - MID0) + GAP_B, 3)   # closing take -> joined narration time
+
+HOOK_PHRASES = [(0.00, 1.68, "Imagine reading the Quran…"), (2.24, 3.84, "in the order it was revealed."),
+                (4.48, 5.44, "What would you notice?")]
+MID_PHRASES = [
     (9.12, 13.12, "For twenty-three years, the Quran came down in measured portions."),
     (13.76, 16.96, "Yet the pages we hold today do not follow that timeline."),
     (17.72, 19.60, "Still, its sequence was remembered."), (20.24, 21.84, "Centuries before computers,"),
@@ -69,24 +76,27 @@ PHRASES = [
     (82.88, 87.04, "And verse after verse comes to rest upon His Most Beautiful Names."),
     (87.84, 90.56, "And the oaths that once opened so many surahs?"),
     (91.12, 94.80, "Of the last twenty-four revealed, not one begins with an oath."),
-    (95.68, 99.04, "Step by step, every sign moves in one direction,"),
-    (99.56, 102.56, "in quiet harmony with a sequence preserved centuries"),
-    (102.80, 105.04, "before anyone could count a single word."),
-    (105.60, 109.92, "As if the Quran carries, within its very words, a clock of its own."),
-    (110.56, 112.72, "Just as the Quran describes itself:"),
 ]
-CUES = {"orderMushaf": 9.12, "reorder": 17.72, "command": 27.40, "sparks": 30.56, "oathsIntro": 36.64,
-        "dawn": 40.72, "morning": 41.96, "time": 43.52, "lord": 49.36, "pen": 50.64, "ten": 54.24, "allahNot": 57.08,
-        "notOnce": 58.48, "years": 60.08, "makkah": 62.16, "madinah": 63.84, "lengthen": 65.36, "page": 69.60,
-        "debt": 72.80, "allahFills": 76.88, "names": 82.88, "oathsGone": 87.84, "notOne": 93.20, "harmony": 95.68,
-        "clock": 105.60, "describes": 110.56}
+CLOSE_PHRASES = [
+    (0.00, 3.28, "Four signs, each changing step by step,"), (3.64, 5.28, "and all in the same direction —"),
+    (5.76, 8.88, "in quiet harmony with an order recorded centuries"), (8.96, 11.36, "before anyone could count a single word."),
+    (12.08, 15.60, "The text itself bears witness to the order of its revelation."),
+    (16.16, 19.92, "And the Quran tells us, in its own words, how it came down:"),
+]
+PHRASES = HOOK_PHRASES + [(mid(a), mid(b), t) for a, b, t in MID_PHRASES] + [(clo(a), clo(b), t) for a, b, t in CLOSE_PHRASES]
+CUES = {"bloom": 2.24, **{k: mid(v) for k, v in {
+            "orderMushaf": 9.12, "reorder": 17.72, "command": 27.40, "sparks": 30.56, "oathsIntro": 36.64, "dawn": 40.72,
+            "morning": 41.96, "time": 43.52, "lord": 49.36, "pen": 50.64, "ten": 54.24, "allahNot": 57.08, "notOnce": 58.48,
+            "years": 60.08, "makkah": 62.16, "madinah": 63.84, "lengthen": 65.36, "page": 69.60, "debt": 72.80,
+            "allahFills": 76.88, "names": 82.88, "oathsGone": 87.84, "notOne": 93.20}.items()},
+        "harmony": clo(0.0), "witness": clo(12.08), "describes": clo(16.16)}
 
 # ---- the sequence: narration parts cut in the pauses, recitation in between, with breathing room
-SEQ = [("gap", 0.5), ("narr", 0.00, 30.30), ("gap", 0.8), ("rec", "R1"), ("gap", 1.0),
-       ("narr", 30.30, 45.20), ("gap", 0.8), ("rec", "R2"), ("gap", 1.0),
-       ("narr", 45.20, 76.50), ("gap", 0.8), ("rec", "R3"), ("gap", 1.0),
-       ("narr", 76.50, 87.45), ("gap", 0.7), ("rec", "R4"), ("gap", 1.0),
-       ("narr", 87.45, None), ("gap", 0.8), ("rec", "R5"), ("gap", 5.0)]
+SEQ = [("gap", 0.5), ("narr", 0.00, mid(30.30)), ("gap", 0.8), ("rec", "R1"), ("gap", 1.0),
+       ("narr", mid(30.30), mid(45.20)), ("gap", 0.8), ("rec", "R2"), ("gap", 1.0),
+       ("narr", mid(45.20), mid(76.50)), ("gap", 0.8), ("rec", "R3"), ("gap", 1.0),
+       ("narr", mid(76.50), mid(87.45)), ("gap", 0.7), ("rec", "R4"), ("gap", 1.0),
+       ("narr", mid(87.45), None), ("gap", 0.8), ("rec", "R5"), ("gap", 5.0)]
 
 # recitations: (ref, file start, file end, fade in, fade out, words shown)
 REC = {
@@ -97,7 +107,7 @@ REC = {
     "R5": [("17:106", 0.0, None, 0, 0.05)],
 }
 
-narr_full = load(AUD / "narration.mp3")
+narr_full = np.concatenate([load(HOOK), np.zeros(int(GAP_A * SR)), load(MIDDLE, MID0, MID1), np.zeros(int(GAP_B * SR)), load(CLOSING)])
 parts, t, timeline_narr, rec_out = [], 0.0, [], {}
 for item in SEQ:
     if item[0] == "gap":

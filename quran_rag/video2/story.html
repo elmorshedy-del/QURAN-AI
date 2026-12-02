@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>A Clock of Its Own</title>
+<title>In the Order of Revelation</title>
 <style>
 @font-face { font-family: 'AmiriQuran'; src: url('fonts/AmiriQuran-Regular.ttf'); }
 @font-face { font-family: 'Amiri'; src: url('fonts/Amiri-Regular.ttf'); font-weight: 400; }
@@ -71,7 +71,7 @@ canvas { position: absolute; left: 0; top: 0; }
 
   <div class="el center label" id="last24" style="top:1210px">The last 24 surahs</div>
 
-  <div class="el center" id="ayahR5" style="top:905px"><div class="ayah" id="r5" style="font-size:68px"></div><div class="cite" id="r5c" style="margin-top:18px"></div></div>
+  <div class="el center" id="ayahR5" style="top:690px"><div class="ayah" id="r5" style="font-size:68px"></div><div class="cite" id="r5c" style="margin-top:18px"></div></div>
 
   <div class="el" id="end" style="left:0;top:0;width:1080px;height:1920px">
     <svg width="1080" height="1920" style="position:absolute;left:0;top:0">
@@ -80,8 +80,8 @@ canvas { position: absolute; left: 0; top: 0; }
         <circle r="24"/>
       </g>
     </svg>
-    <div class="center" style="position:absolute;top:1150px;font-family:Cormorant;font-weight:600;font-size:86px;line-height:1.1">A Clock of Its Own</div>
-    <div class="center ar" style="position:absolute;top:1262px;font-size:52px;color:var(--gold)">كأنّ القرآنَ يحمل ساعتَه في داخله</div>
+    <div class="center" style="position:absolute;top:1150px;font-family:Cormorant;font-weight:600;font-size:80px;line-height:1.1">In the Order of Revelation</div>
+    <div class="center ar" style="position:absolute;top:1262px;font-size:52px;color:var(--gold)">النصُّ نفسُه يشهدُ لترتيبِ نزوله</div>
     <div class="center" style="position:absolute;top:1395px;font-family:Cormorant;font-style:italic;font-size:31px;color:var(--muted);line-height:1.35">The order of revelation is a scholarly reconstruction:<br>a striking sign, not a proof.</div>
     <div class="center cite" style="position:absolute;top:1520px;font-size:21px;letter-spacing:2px">Recitation · Mishary Alafasy &nbsp;·&nbsp; Data · Quranic Arabic Corpus</div>
   </div>
@@ -133,14 +133,14 @@ canvas { position: absolute; left: 0; top: 0; }
     const end = Math.min(c.t1 + .5, k + 1 < all.length ? all[k + 1].t0 - .12 : 1e9);
     const spans = c.text.split(' ').map(w => { const s = document.createElement('span'); s.textContent = w; el.appendChild(s); el.appendChild(document.createTextNode(' '));
       const a = acc / total; acc += w.length + 1; return { el: s, a, b: acc / total }; }); return { ...c, el, spans, end }; });
-  const trans = Object.entries(TL.translations).map(([k, text]) => ({ k, el: div('el center trans', k === 'R5' ? 'top:1330px' : 'top:1565px', text, $('translations')) }));
+  const trans = Object.entries(TL.translations).map(([k, text]) => ({ k, el: div('el center trans', k === 'R5' ? 'top:1215px' : 'top:1565px', text, $('translations')) }));
 
   // ---------- the field: 6,236 verses, each a point of light ----------
   const V = VERSES.verses, N = V.length, COLS = 76, X0 = 960, Y0 = 430, DX = 11.2, DY = 11.83, CX = 540, CY = 860;
   const hash = i => { let x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
   const gx = i => X0 - (i % COLS) * DX, gy = i => Y0 + Math.floor(i / COLS) * DY;
-  const dots = V.map((v, i) => { const h = hash(i), h2 = hash(i + 7777), a = (-90 + i / N * 360) * Math.PI / 180, rr = 258 + 74 * h2;
-    return { rx: gx(i), ry: gy(i), mx: gx(v[4]), my: gy(v[4]), qx: CX + Math.cos(a) * rr, qy: CY + Math.sin(a) * rr, w: v[2], f: v[3], h, i, ang: i / N * 360 }; });
+  const dots = V.map((v, i) => { const h = hash(i);
+    return { rx: gx(i), ry: gy(i), mx: gx(v[4]), my: gy(v[4]), w: v[2], f: v[3], h, i }; });
   const idxOf = (s, a) => V.findIndex(v => v[0] === s && v[1] === a);
   const oathDots = TL.oaths.map(o => idxOf(...o.ref.split(':').map(Number)));
   const [Q0, Q1] = VERSES.qalam, DEBT = VERSES.debt, MEND = VERSES.meccanEnd, L24 = VERSES.last24Start;
@@ -150,23 +150,21 @@ canvas { position: absolute; left: 0; top: 0; }
   function drawField(t) {
     g.clearRect(0, 0, 1080, 1920);
     // global visibility of the field (it steps back behind each recitation and panel)
-    let fa = prog(t, 4.2, 4.6);
+    let fa = prog(t, C.bloom, C.bloom + .5);
     fa *= 1 - .82 * env(t, C.command - .2, C.command + .6, R.R1.t1 + .3, R.R1.t1 + 1.2);
     fa *= 1 - .55 * env(t, C.dawn - .4, C.dawn + .2, R.R2.t0 - .8, R.R2.t0 - .3);
     fa *= 1 - .82 * env(t, R.R2.t0 - .8, R.R2.t0 - .2, R.R2.t1 + .3, R.R2.t1 + 1.0);
     fa *= 1 - .66 * env(t, C.pen - .2, C.pen + .6, C.years - .6, C.years - .1);
     fa *= 1 - env(t, C.page + 1.2, C.page + 1.9, C.allahFills - .6, C.allahFills + .2);
     fa *= 1 - .8 * env(t, R.R4.t0 - .7, R.R4.t0 - .1, R.R4.t1 + .3, R.R4.t1 + 1.0);
-    fa *= 1 - .45 * env(t, C.describes - .2, C.describes + 1.0, 999, 1000);
+    fa *= 1 - .8 * env(t, C.describes - .2, C.describes + 1.0, 999, 1000);
+    fa *= 1 - .6 * env(t, R.R5.t1 + .6, R.R5.t1 + 2.0, 999, 1000);   // quieter still behind the end card
 
-    // the opening: one point of light that beats like a heart, then bursts into the field
-    if (t < 4.8) {
-      const ph = ((t - .3) % 1.05 + 1.05) % 1.05, beat = Math.exp(-Math.pow((ph - .05) / .05, 2)) + .7 * Math.exp(-Math.pow((ph - .24) / .05, 2));
-      const o = env(t, .2, .8, 4.2, 4.6), r = 5 + 9 * beat;
-      const gr = g.createRadialGradient(CX, CY, 0, CX, CY, r * 5); gr.addColorStop(0, rgba([255, 240, 205], o)); gr.addColorStop(.25, rgba(GOLD, .5 * o)); gr.addColorStop(1, rgba(GOLD, 0));
-      g.fillStyle = gr; g.beginPath(); g.arc(CX, CY, r * 5, 0, 6.2832); g.fill();
-      for (let b = 0; b < 4; b++) { const tb = .3 + b * 1.05, q = prog(t, tb + .05, tb + 1.6); if (q <= 0 || q >= 1) continue;
-        g.strokeStyle = rgba(GOLD, .45 * (1 - q) * o); g.lineWidth = 1.5; g.beginPath(); g.arc(CX, CY, 14 + 230 * E.out(q), 0, 6.2832); g.stroke(); }
+    // the opening: a single quiet point of light that opens into the field of verses
+    if (t < C.bloom + 1.0) {
+      const o = env(t, .3, 1.2, C.bloom, C.bloom + .7), r = 6 + 2.5 * Math.sin(t * 2.2);
+      const gr = g.createRadialGradient(CX, CY, 0, CX, CY, r * 6); gr.addColorStop(0, rgba([255, 240, 205], o)); gr.addColorStop(.22, rgba(GOLD, .5 * o)); gr.addColorStop(1, rgba(GOLD, 0));
+      g.fillStyle = gr; g.beginPath(); g.arc(CX, CY, r * 6, 0, 6.2832); g.fill();
     }
     if (fa <= .002) return;
 
@@ -178,21 +176,18 @@ canvas { position: absolute; left: 0; top: 0; }
     const namesE = env(t, C.names, C.names + 1.2, R.R4.t0 - .6, R.R4.t0);
     const lenE = env(t, C.lengthen + .1, C.lengthen + 2.6, C.page + 1.2, C.page + 1.9);
     const scanYears = t > C.years && t < C.lengthen ? (t < C.madinah ? lerp(Y0 - 10, yBoundary, E.inOut(prog(t, C.years + .2, C.madinah))) : lerp(yBoundary, yBottom + 14, E.inOut(prog(t, C.madinah, C.lengthen - .3)))) : -1e4;
-    const scanHarm = lerp(Y0 - 10, yBottom + 14, E.inOut(prog(t, C.harmony + .1, C.clock - .5)));
+    const scanHarm = lerp(Y0 - 10, yBottom + 14, E.inOut(prog(t, C.harmony + .1, C.witness - .4)));
     const harmE = t > C.harmony ? 1 : 0;
-    const rise = E.inOut(prog(t, C.describes - .3, C.describes + 1.3)), ringCX = CX, ringCY = lerp(CY, 590, rise), ringS = lerp(1, .6, rise);
-    const ringP = t > C.clock ? 1 : 0, handA = t > C.clock + 2.6 ? E.inOut(prog(t, C.clock + 2.6, C.describes + .4)) * 360 : -999;
+    const witE = env(t, C.witness - .2, C.witness + .9, C.describes - .3, C.describes + .6);
     const twinkle = (d, sp) => Math.pow(Math.max(0, Math.sin(t * sp + d.h * 61)), 14);
     const glows = [];
 
     for (const d of dots) {
       // position: burst from the heart, mushaf order -> revelation order, finally the ring
-      const app = E.out(prog(t, 4.2 + d.h * 1.4, 5.5 + d.h * 1.4));
+      const app = E.out(prog(t, C.bloom + d.h * 1.4, C.bloom + 1.3 + d.h * 1.4));
       let x = lerp(CX, d.mx, app), y = lerp(CY, d.my, app);
       const ro = E.inOut(prog(t, C.reorder + .2 + d.i / N * .9 + d.h * .35, C.reorder + 2.1 + d.i / N * .9 + d.h * .35));
       if (ro > 0) { const s = Math.sin(Math.PI * ro); x = lerp(d.mx, d.rx, ro) + s * 120 * (d.h - .5); y = lerp(d.my, d.ry, ro) - s * 40; }
-      if (ringP) { const k = E.inOut(prog(t, C.clock + .2 + d.i / N * 1.0 + d.h * .3, C.clock + 2.2 + d.i / N * 1.0 + d.h * .3));
-        x = lerp(d.rx, ringCX + (d.qx - CX) * ringS, k); y = lerp(d.ry, ringCY + (d.qy - CY) * ringS, k); }
 
       let r = 1.9 * lerp(.4, 1, app), a = .34 * app, col = IVORY, glow = 0, gcol = GOLD;
       if (lenE > 0) r = lerp(r, 1.15 + 3.9 * Math.sqrt(d.w / 128), lenE);
@@ -206,10 +201,9 @@ canvas { position: absolute; left: 0; top: 0; }
       if (harmE && y < scanHarm) {   // behind the second sweep, every sign at once
         if (d.f & 1) { col = BLUE; a = .9; glow = Math.max(glow, .35); gcol = BLUE; }
         if (d.f & 2) { col = GOLD; a = .95; glow = Math.max(glow, .4); gcol = GOLD; }
-        if (!ringP) r = 1.15 + 3.6 * Math.sqrt(d.w / 128);
-        else r = lerp(1.15 + 3.6 * Math.sqrt(d.w / 128), 1.8, E.inOut(prog(t, C.clock + .2, C.clock + 2.4)));
+        r = 1.15 + 3.6 * Math.sqrt(d.w / 128);
+        if (witE > 0 && d.f & 3) glow = Math.max(glow, .35 + .4 * witE);
       }
-      if (handA > -900) { let da = ((handA - d.ang) % 360 + 360) % 360; if (da < 22) { const k = 1 - da / 22; glow = Math.max(glow, .8 * k); gcol = [255, 240, 205]; } }
       if (d.i === 0 && t > C.command - 1.4 && t < R.R1.t0) { glow = Math.max(glow, env(t, C.command - 1.4, C.command - .5, R.R1.t0 - 1, R.R1.t0)); gcol = [255, 240, 205]; r += 3; }
       if (d.i === DEBT && t > C.page - .3 && t < C.page + 2.2) { glow = Math.max(glow, env(t, C.page - .3, C.page + .4, C.page + 1.6, C.page + 2.2)); r += 4 * E.out(prog(t, C.page - .3, C.page + .8)); }
 
@@ -228,7 +222,7 @@ canvas { position: absolute; left: 0; top: 0; }
     if (scanYears > -1e3) drawLine(scanYears, .9 * fa, [255, 236, 190]);
     const divO = env(t, C.madinah - .1, C.madinah + .5, C.lengthen - .6, C.lengthen - .1);
     if (divO > 0) drawLine(yBoundary, .7 * divO * fa, GOLD);
-    if (t > C.harmony && t < C.clock) drawLine(scanHarm, .9 * fa * env(t, C.harmony, C.harmony + .4, C.clock - .8, C.clock - .3), [255, 236, 190]);
+    if (t > C.harmony && t < C.witness) drawLine(scanHarm, .9 * fa * env(t, C.harmony, C.harmony + .4, C.witness - .8, C.witness - .3), [255, 236, 190]);
     // the last 24 surahs, outlined: not one opens with an oath
     const l24 = env(t, C.notOne - .4, C.notOne + .4, C.harmony - .5, C.harmony);
     if (l24 > 0) { g.strokeStyle = rgba(GOLD, .6 * l24); g.lineWidth = 1.6; g.strokeRect(108, yRow(L24) - 9, 864, yBottom - yRow(L24) + 18); }
@@ -245,9 +239,6 @@ canvas { position: absolute; left: 0; top: 0; }
     const bp = prog(t, C.command - .45, C.command + .25);
     if (bp > 0 && bp < 1) { const d = dots[0], u = E.out(bp); for (let s = 0; s < 16; s++) { const q = clamp(u - s * .03);
         g.fillStyle = rgba([255, 244, 215], 1 - s / 16); g.beginPath(); g.arc(lerp(d.rx, CX, q), lerp(d.ry, CY - 60, q), 6 - s * .3, 0, 6.2832); g.fill(); } }
-    // the clock hand
-    if (handA > -900) { const a = (handA - 90) * Math.PI / 180, ho = env(t, C.clock + 2.6, C.clock + 3.0, C.describes, C.describes + .6);
-      g.strokeStyle = rgba([255, 240, 205], .55 * ho); g.lineWidth = 2; g.beginPath(); g.moveTo(ringCX + Math.cos(a) * 60 * ringS, ringCY + Math.sin(a) * 60 * ringS); g.lineTo(ringCX + Math.cos(a) * 352 * ringS, ringCY + Math.sin(a) * 352 * ringS); g.stroke(); }
     // the Verse of Debt opening into a page: a soft flash from its point
     const fl = env(t, C.page + .9, C.page + 1.6, C.page + 1.7, C.page + 2.6) + env(t, C.allahFills - .9, C.allahFills - .5, C.allahFills - .4, C.allahFills + .2);
     if (fl > 0) { const d = dots[DEBT], gr = g.createRadialGradient(d.rx, d.ry, 0, d.rx, d.ry, 950 * fl + 10); gr.addColorStop(0, rgba([255, 236, 190], .24 * fl)); gr.addColorStop(.5, rgba(GOLD, .07 * fl)); gr.addColorStop(1, rgba(GOLD, 0));
@@ -257,9 +248,9 @@ canvas { position: absolute; left: 0; top: 0; }
   // ---------- one frame ----------
   window.render = function (t) {
     drawField(t);
-    show($('lblCount'), env(t, 6.2, 7.2, 9.3, 9.9)); show($('lblMushaf'), env(t, 9.9, 10.6, C.reorder + .4, C.reorder + 1.0));
+    show($('lblCount'), env(t, C.bloom + 1.6, C.bloom + 2.4, C.orderMushaf - .5, C.orderMushaf + .1)); show($('lblMushaf'), env(t, C.orderMushaf + .2, C.orderMushaf + .9, C.reorder + .4, C.reorder + 1.0));
     show($('lblRevel'), env(t, C.reorder + 1.8, C.reorder + 2.6, C.command - .8, C.command - .3) + env(t, C.years - .6, C.years, C.lengthen - .6, C.lengthen - .2) * 0);
-    const corners = env(t, C.reorder + 2.4, C.reorder + 3.2, C.command - .8, C.command - .3) + env(t, C.harmony - .3, C.harmony + .5, C.clock - .3, C.clock + .3);
+    const corners = env(t, C.reorder + 2.4, C.reorder + 3.2, C.command - .8, C.command - .3) + env(t, C.harmony - .3, C.harmony + .5, C.describes - .3, C.describes + .3);
     show($('lblFirst'), corners); show($('lblLast'), corners);
 
     show($('iqra'), env(t, C.command + .05, C.command + 1.1, R.R1.t0 - .55, R.R1.t0 - .1), `scale(${lerp(.92, 1.03, prog(t, C.command, R.R1.t0)).toFixed(4)})`);
