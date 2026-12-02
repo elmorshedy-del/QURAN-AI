@@ -1,0 +1,572 @@
+{
+"1": {
+"egyptian": 5,
+"noldeke": 48,
+"noldeke_period": "Meccan I"
+},
+"2": {
+"egyptian": 87,
+"noldeke": 91,
+"noldeke_period": "Medinan"
+},
+"3": {
+"egyptian": 89,
+"noldeke": 97,
+"noldeke_period": "Medinan"
+},
+"4": {
+"egyptian": 92,
+"noldeke": 100,
+"noldeke_period": "Medinan"
+},
+"5": {
+"egyptian": 112,
+"noldeke": 114,
+"noldeke_period": "Medinan"
+},
+"6": {
+"egyptian": 55,
+"noldeke": 89,
+"noldeke_period": "Meccan III"
+},
+"7": {
+"egyptian": 39,
+"noldeke": 87,
+"noldeke_period": "Meccan III"
+},
+"8": {
+"egyptian": 88,
+"noldeke": 95,
+"noldeke_period": "Medinan"
+},
+"9": {
+"egyptian": 113,
+"noldeke": 113,
+"noldeke_period": "Medinan"
+},
+"10": {
+"egyptian": 51,
+"noldeke": 84,
+"noldeke_period": "Meccan III"
+},
+"11": {
+"egyptian": 52,
+"noldeke": 75,
+"noldeke_period": "Meccan III"
+},
+"12": {
+"egyptian": 53,
+"noldeke": 77,
+"noldeke_period": "Meccan III"
+},
+"13": {
+"egyptian": 96,
+"noldeke": 90,
+"noldeke_period": "Meccan III"
+},
+"14": {
+"egyptian": 72,
+"noldeke": 76,
+"noldeke_period": "Meccan III"
+},
+"15": {
+"egyptian": 54,
+"noldeke": 57,
+"noldeke_period": "Meccan II"
+},
+"16": {
+"egyptian": 70,
+"noldeke": 73,
+"noldeke_period": "Meccan III"
+},
+"17": {
+"egyptian": 50,
+"noldeke": 67,
+"noldeke_period": "Meccan II"
+},
+"18": {
+"egyptian": 69,
+"noldeke": 69,
+"noldeke_period": "Meccan II"
+},
+"19": {
+"egyptian": 44,
+"noldeke": 58,
+"noldeke_period": "Meccan II"
+},
+"20": {
+"egyptian": 45,
+"noldeke": 55,
+"noldeke_period": "Meccan II"
+},
+"21": {
+"egyptian": 73,
+"noldeke": 65,
+"noldeke_period": "Meccan II"
+},
+"22": {
+"egyptian": 103,
+"noldeke": 107,
+"noldeke_period": "Medinan"
+},
+"23": {
+"egyptian": 74,
+"noldeke": 64,
+"noldeke_period": "Meccan II"
+},
+"24": {
+"egyptian": 102,
+"noldeke": 105,
+"noldeke_period": "Medinan"
+},
+"25": {
+"egyptian": 42,
+"noldeke": 66,
+"noldeke_period": "Meccan II"
+},
+"26": {
+"egyptian": 47,
+"noldeke": 56,
+"noldeke_period": "Meccan II"
+},
+"27": {
+"egyptian": 48,
+"noldeke": 68,
+"noldeke_period": "Meccan II"
+},
+"28": {
+"egyptian": 49,
+"noldeke": 79,
+"noldeke_period": "Meccan III"
+},
+"29": {
+"egyptian": 85,
+"noldeke": 81,
+"noldeke_period": "Meccan III"
+},
+"30": {
+"egyptian": 84,
+"noldeke": 74,
+"noldeke_period": "Meccan III"
+},
+"31": {
+"egyptian": 57,
+"noldeke": 82,
+"noldeke_period": "Meccan III"
+},
+"32": {
+"egyptian": 75,
+"noldeke": 70,
+"noldeke_period": "Meccan III"
+},
+"33": {
+"egyptian": 90,
+"noldeke": 103,
+"noldeke_period": "Medinan"
+},
+"34": {
+"egyptian": 58,
+"noldeke": 85,
+"noldeke_period": "Meccan III"
+},
+"35": {
+"egyptian": 43,
+"noldeke": 86,
+"noldeke_period": "Meccan III"
+},
+"36": {
+"egyptian": 41,
+"noldeke": 60,
+"noldeke_period": "Meccan II"
+},
+"37": {
+"egyptian": 56,
+"noldeke": 50,
+"noldeke_period": "Meccan II"
+},
+"38": {
+"egyptian": 38,
+"noldeke": 59,
+"noldeke_period": "Meccan II"
+},
+"39": {
+"egyptian": 59,
+"noldeke": 80,
+"noldeke_period": "Meccan III"
+},
+"40": {
+"egyptian": 60,
+"noldeke": 78,
+"noldeke_period": "Meccan III"
+},
+"41": {
+"egyptian": 61,
+"noldeke": 71,
+"noldeke_period": "Meccan III"
+},
+"42": {
+"egyptian": 62,
+"noldeke": 83,
+"noldeke_period": "Meccan III"
+},
+"43": {
+"egyptian": 63,
+"noldeke": 61,
+"noldeke_period": "Meccan II"
+},
+"44": {
+"egyptian": 64,
+"noldeke": 53,
+"noldeke_period": "Meccan II"
+},
+"45": {
+"egyptian": 65,
+"noldeke": 72,
+"noldeke_period": "Meccan III"
+},
+"46": {
+"egyptian": 66,
+"noldeke": 88,
+"noldeke_period": "Meccan III"
+},
+"47": {
+"egyptian": 95,
+"noldeke": 96,
+"noldeke_period": "Medinan"
+},
+"48": {
+"egyptian": 111,
+"noldeke": 108,
+"noldeke_period": "Medinan"
+},
+"49": {
+"egyptian": 106,
+"noldeke": 112,
+"noldeke_period": "Medinan"
+},
+"50": {
+"egyptian": 34,
+"noldeke": 54,
+"noldeke_period": "Meccan II"
+},
+"51": {
+"egyptian": 67,
+"noldeke": 39,
+"noldeke_period": "Meccan I"
+},
+"52": {
+"egyptian": 76,
+"noldeke": 40,
+"noldeke_period": "Meccan I"
+},
+"53": {
+"egyptian": 23,
+"noldeke": 28,
+"noldeke_period": "Meccan I"
+},
+"54": {
+"egyptian": 37,
+"noldeke": 49,
+"noldeke_period": "Meccan II"
+},
+"55": {
+"egyptian": 97,
+"noldeke": 43,
+"noldeke_period": "Meccan I"
+},
+"56": {
+"egyptian": 46,
+"noldeke": 41,
+"noldeke_period": "Meccan I"
+},
+"57": {
+"egyptian": 94,
+"noldeke": 99,
+"noldeke_period": "Medinan"
+},
+"58": {
+"egyptian": 105,
+"noldeke": 106,
+"noldeke_period": "Medinan"
+},
+"59": {
+"egyptian": 101,
+"noldeke": 102,
+"noldeke_period": "Medinan"
+},
+"60": {
+"egyptian": 91,
+"noldeke": 110,
+"noldeke_period": "Medinan"
+},
+"61": {
+"egyptian": 109,
+"noldeke": 98,
+"noldeke_period": "Medinan"
+},
+"62": {
+"egyptian": 110,
+"noldeke": 94,
+"noldeke_period": "Medinan"
+},
+"63": {
+"egyptian": 104,
+"noldeke": 104,
+"noldeke_period": "Medinan"
+},
+"64": {
+"egyptian": 108,
+"noldeke": 93,
+"noldeke_period": "Medinan"
+},
+"65": {
+"egyptian": 99,
+"noldeke": 101,
+"noldeke_period": "Medinan"
+},
+"66": {
+"egyptian": 107,
+"noldeke": 109,
+"noldeke_period": "Medinan"
+},
+"67": {
+"egyptian": 77,
+"noldeke": 63,
+"noldeke_period": "Meccan II"
+},
+"68": {
+"egyptian": 2,
+"noldeke": 18,
+"noldeke_period": "Meccan I"
+},
+"69": {
+"egyptian": 78,
+"noldeke": 38,
+"noldeke_period": "Meccan I"
+},
+"70": {
+"egyptian": 79,
+"noldeke": 42,
+"noldeke_period": "Meccan I"
+},
+"71": {
+"egyptian": 71,
+"noldeke": 51,
+"noldeke_period": "Meccan II"
+},
+"72": {
+"egyptian": 40,
+"noldeke": 62,
+"noldeke_period": "Meccan II"
+},
+"73": {
+"egyptian": 3,
+"noldeke": 23,
+"noldeke_period": "Meccan I"
+},
+"74": {
+"egyptian": 4,
+"noldeke": 2,
+"noldeke_period": "Meccan I"
+},
+"75": {
+"egyptian": 31,
+"noldeke": 36,
+"noldeke_period": "Meccan I"
+},
+"76": {
+"egyptian": 98,
+"noldeke": 52,
+"noldeke_period": "Meccan II"
+},
+"77": {
+"egyptian": 33,
+"noldeke": 32,
+"noldeke_period": "Meccan I"
+},
+"78": {
+"egyptian": 80,
+"noldeke": 33,
+"noldeke_period": "Meccan I"
+},
+"79": {
+"egyptian": 81,
+"noldeke": 31,
+"noldeke_period": "Meccan I"
+},
+"80": {
+"egyptian": 24,
+"noldeke": 17,
+"noldeke_period": "Meccan I"
+},
+"81": {
+"egyptian": 7,
+"noldeke": 27,
+"noldeke_period": "Meccan I"
+},
+"82": {
+"egyptian": 82,
+"noldeke": 26,
+"noldeke_period": "Meccan I"
+},
+"83": {
+"egyptian": 86,
+"noldeke": 37,
+"noldeke_period": "Meccan I"
+},
+"84": {
+"egyptian": 83,
+"noldeke": 29,
+"noldeke_period": "Meccan I"
+},
+"85": {
+"egyptian": 27,
+"noldeke": 22,
+"noldeke_period": "Meccan I"
+},
+"86": {
+"egyptian": 36,
+"noldeke": 15,
+"noldeke_period": "Meccan I"
+},
+"87": {
+"egyptian": 8,
+"noldeke": 19,
+"noldeke_period": "Meccan I"
+},
+"88": {
+"egyptian": 68,
+"noldeke": 34,
+"noldeke_period": "Meccan I"
+},
+"89": {
+"egyptian": 10,
+"noldeke": 35,
+"noldeke_period": "Meccan I"
+},
+"90": {
+"egyptian": 35,
+"noldeke": 11,
+"noldeke_period": "Meccan I"
+},
+"91": {
+"egyptian": 26,
+"noldeke": 16,
+"noldeke_period": "Meccan I"
+},
+"92": {
+"egyptian": 9,
+"noldeke": 10,
+"noldeke_period": "Meccan I"
+},
+"93": {
+"egyptian": 11,
+"noldeke": 13,
+"noldeke_period": "Meccan I"
+},
+"94": {
+"egyptian": 12,
+"noldeke": 12,
+"noldeke_period": "Meccan I"
+},
+"95": {
+"egyptian": 28,
+"noldeke": 20,
+"noldeke_period": "Meccan I"
+},
+"96": {
+"egyptian": 1,
+"noldeke": 1,
+"noldeke_period": "Meccan I"
+},
+"97": {
+"egyptian": 25,
+"noldeke": 14,
+"noldeke_period": "Meccan I"
+},
+"98": {
+"egyptian": 100,
+"noldeke": 92,
+"noldeke_period": "Medinan"
+},
+"99": {
+"egyptian": 93,
+"noldeke": 25,
+"noldeke_period": "Meccan I"
+},
+"100": {
+"egyptian": 14,
+"noldeke": 30,
+"noldeke_period": "Meccan I"
+},
+"101": {
+"egyptian": 30,
+"noldeke": 24,
+"noldeke_period": "Meccan I"
+},
+"102": {
+"egyptian": 16,
+"noldeke": 8,
+"noldeke_period": "Meccan I"
+},
+"103": {
+"egyptian": 13,
+"noldeke": 21,
+"noldeke_period": "Meccan I"
+},
+"104": {
+"egyptian": 32,
+"noldeke": 6,
+"noldeke_period": "Meccan I"
+},
+"105": {
+"egyptian": 19,
+"noldeke": 9,
+"noldeke_period": "Meccan I"
+},
+"106": {
+"egyptian": 29,
+"noldeke": 4,
+"noldeke_period": "Meccan I"
+},
+"107": {
+"egyptian": 17,
+"noldeke": 7,
+"noldeke_period": "Meccan I"
+},
+"108": {
+"egyptian": 15,
+"noldeke": 5,
+"noldeke_period": "Meccan I"
+},
+"109": {
+"egyptian": 18,
+"noldeke": 45,
+"noldeke_period": "Meccan I"
+},
+"110": {
+"egyptian": 114,
+"noldeke": 111,
+"noldeke_period": "Medinan"
+},
+"111": {
+"egyptian": 6,
+"noldeke": 3,
+"noldeke_period": "Meccan I"
+},
+"112": {
+"egyptian": 22,
+"noldeke": 44,
+"noldeke_period": "Meccan I"
+},
+"113": {
+"egyptian": 20,
+"noldeke": 46,
+"noldeke_period": "Meccan I"
+},
+"114": {
+"egyptian": 21,
+"noldeke": 47,
+"noldeke_period": "Meccan I"
+}
+}
